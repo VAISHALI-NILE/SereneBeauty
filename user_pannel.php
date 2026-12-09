@@ -1,3 +1,4 @@
+<?php ob_start(); // restoration: buffer output so session_start()/header() work on any host ?>
 <?php 
 if (isset($_POST['logout'])) {
     session_destroy(); // Destroy the session

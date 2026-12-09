@@ -1,3 +1,4 @@
+<?php ob_start(); // restoration: buffer output so session_start()/header() work on any host ?>
 <?php 
 session_start();
 $conn = (require __DIR__ . '/db.php')or die("Connect failed: %s\n". $conn -> error);

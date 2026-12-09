@@ -1,3 +1,4 @@
+<?php ob_start(); // restoration: buffer output so session_start()/header() work on any host ?>
 <?php
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['submit'])) {
