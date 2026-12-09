@@ -1,3 +1,5 @@
+<?php ob_start(); // restoration: buffer output so session_start()/header() work on any host ?>
+<?php require __DIR__ . '/admin_guard.php'; // admin only ?>
 <?php
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   if (isset($_POST['submit'])) {
@@ -6,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $service_cost = $_POST['service_cost'];
     $service_type = $_POST['service_type'];
 
-    $conn = new mysqli("sql100.infinityfree.com", "if0_34678114", "943Uw88q1QdrSMC","if0_34678114_serenebeauty") or die("Connect failed: %s\n" . $conn->error);
+    $conn = (require __DIR__ . '/db.php') or die("Connect failed: %s\n" . $conn->error);
     if ($conn->connect_error) {
       die("Connection failed: " . $conn->connect_error);
     }
@@ -141,7 +143,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <tbody>
       <!-- Rows will be dynamically added/updated via db -->
       <?php
-      $conn = new mysqli("sql100.infinityfree.com", "if0_34678114", "943Uw88q1QdrSMC","if0_34678114_serenebeauty") or die("Connect failed: %s\n" . $conn->error);
+      $conn = (require __DIR__ . '/db.php') or die("Connect failed: %s\n" . $conn->error);
       if ($conn->connect_error) {
         die("Connection failed: " . $conn->connect_error);
       }

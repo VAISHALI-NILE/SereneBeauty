@@ -1,5 +1,5 @@
 <?php
-$conn = new mysqli("localhost:3307", "root", "", "serenebeauty") or die("Connect failed: %s\n" . $conn->error);
+$conn = (require __DIR__ . '/db.php') or die("Connect failed: %s\n" . $conn->error);
 $sql = "SELECT name, description, cost, img FROM service WHERE s_id = 58";
 $result = $conn->query($sql);
 

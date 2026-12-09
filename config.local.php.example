@@ -1,0 +1,13 @@
+<?php
+// Copy this file to config.local.php ON THE SERVER ONLY and fill in real values.
+// config.local.php is listed in .gitignore and must never be committed.
+return array(
+    'SB_DB_HOST'      => 'sqlXXX.example-host.com',
+    'SB_DB_USER'      => 'database_user',
+    'SB_DB_PASS'      => 'database_password',
+    'SB_DB_NAME'      => 'database_name',
+    'SB_DB_PORT'      => 3306,
+    // Contact form SMS (Twilio). Leave empty if not used.
+    'SB_TWILIO_SID'   => '',
+    'SB_TWILIO_TOKEN' => '',
+);

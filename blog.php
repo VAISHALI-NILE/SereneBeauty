@@ -1,3 +1,4 @@
+<?php ob_start(); // restoration: buffer output so session_start()/header() work on any host ?>
 <!DOCTYPE html>
 <html>
 
@@ -239,7 +240,7 @@
 			<br>
 			<?php
 
-			$conn = new mysqli("sql100.infinityfree.com", "if0_34678114", "943Uw88q1QdrSMC","if0_34678114_serenebeauty") or die("Connect failed: %s\n" . $conn->error);
+			$conn = (require __DIR__ . '/db.php') or die("Connect failed: %s\n" . $conn->error);
 			$sql = "SELECT * FROM blogs ";
 			$result = $conn->query($sql);
 
