@@ -13,7 +13,7 @@ Options -Indexes
 
 # --- Block files that must never be served publicly ---
 # secrets, database dump, dev/test scripts, Composer metadata, docs
-<FilesMatch "^(config\.local\.php|config\.local\.php\.example|config\.php|db\.php|test\.php|dt\.php|composer\.(json|lock)|vendor\.zip|README\.md|DEPLOYMENT\.md|RESTORATION_REPORT\.md|\.user\.ini|\.gitignore)$|\.(sql|log|sh)$">
+<FilesMatch "^(config\.local\.php|config\.local\.php\.example|config\.php|db\.php|admin_guard\.php|test\.php|dt\.php|composer\.(json|lock)|vendor\.zip|README\.md|DEPLOYMENT\.md|RESTORATION_REPORT\.md|\.user\.ini|\.gitignore)$|\.(sql|log|sh)$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>

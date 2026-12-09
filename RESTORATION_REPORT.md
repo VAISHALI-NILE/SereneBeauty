@@ -38,6 +38,7 @@ The goal was to bring the original 2023 PHP site back to life without changing h
 | Pages `index.php`, `index2.php`, `services.php`, `blog.php`, `readblog.php`, `contactus.php`, `aboutus.php`, `bookings.php`, `user_pannel.php`, `ad_services.php`, `ad_booking.php`, `ad_blog.php`, `login_veri.php`, `signup.php` | One line added at the very top: `<?php ob_start(); ?>`. It produces no output, so the HTML is byte-identical | Fixes problem 4 on any host, including InfinityFree, where `.user.ini` is not reliable |
 | `.user.ini` (new) | `output_buffering=On`, `display_errors=Off`, `log_errors=On`, upload limits | Belt-and-braces on hosts that read it, and keeps errors out of public pages |
 | `.htaccess` (new) | Denies the SQL dump, secrets, dev scripts, `vendor/` and Composer files. Turns off directory listing. Includes an HTTPS redirect, commented out until SSL is active | Production hardening |
+| `admin_guard.php` (new) and `ad_services.php`, `ad_booking.php`, `ad_blog.php` (line 2 added: `require __DIR__ . '/admin_guard.php';`) | Admin pages require the logged-in admin (customer id 3) | **Approved by the owner.** Closes public add/delete access to services and blogs |
 | `scripts/sb-preflight.php` (new, not deployed by default) | Key-protected one-time check of the real host: PHP, extensions, DB, newer-than-backup data, Twilio reachability | Verify InfinityFree account capabilities and old data before deploying |
 | `scripts/build-deploy.sh` (new) | Builds `dist/serenebeauty-site.zip` with only the files the site needs | Safe upload package: the SQL dump with customer data is **not** included |
 | `DEPLOYMENT.md`, `RESTORATION_REPORT.md`, `docs/screenshots/` (new) | Documentation and evidence | Deliverables |
@@ -75,8 +76,24 @@ Screenshot note: this build sandbox cannot reach Google Fonts or the Font Awesom
 
 These are part of the original code. Fixing them would change code or behaviour, so they were left alone.
 
-1. **Security, high:** the admin pages have **no login check**. Anyone who knows the URL `ad_services.php` can add or delete services and blogs. Recommended before going public: a small check that only lets customer id 3 in.
+1. ~~Admin pages had no login check.~~ **Fixed with owner approval** (see section 5).
 2. **Security, high:** every SQL query except one is built from raw user input (SQL injection). Passwords are stored in plain text.
 3. **Data:** the image columns are `BLOB` (max 64 KB) but hold base64 text, so images over ~48 KB are cut off. In the dump, 5 images are already truncated (Keratin smoothning, Bridal Makeup, Hair Spa, and blogs 23 and 15/20). They render partly, as they did originally. The originals can't be recovered from the dump. Re-uploading them would need the column type changed to `MEDIUMBLOB`.
 4. On successful send, the contact form prints the Twilio message SID at the top of the page (original behaviour).
 5. `serenebeauty.sql` (5 customer accounts with plain-text passwords and phone numbers) and the old DB/Twilio credentials are **public in this repository's history**. Rotate those credentials. Consider making the repository private.
+
+## 5. Admin login check (approved by the owner)
+
+`admin_guard.php` runs as line 2 of `ad_services.php`, `ad_booking.php` and `ad_blog.php`, before any add or delete handling.
+It allows only the logged-in customer with **id 3**, the same rule the original navigation uses to show the ADMIN link.
+Admin login still goes through the original `login.html`, which redirects the admin to `ad_services.php`.
+
+| Visitor | Result |
+|---|---|
+| Not logged in | Redirected to `login.html`. Add/delete POSTs are refused and nothing changes in the database |
+| Logged-in customer (not id 3) | Redirected to `index2.php`. Add/delete POSTs are refused |
+| Admin (id 3) | Admin pages work exactly as before: add/delete service with image, add/delete blog with image, bookings list |
+| Direct `/admin_guard.php` | 403 |
+
+Tested on PHP 8.3/MariaDB and PHP 8.4/MySQL 8.0. Admin pages viewed as the admin are pixel-identical to the original (6/6 desktop and mobile screenshots: `docs/screenshots/*-admin-*.jpg`).
+The original admin pages call `session_start()` a second time; PHP logs a harmless notice for that privately, and visitors never see it.

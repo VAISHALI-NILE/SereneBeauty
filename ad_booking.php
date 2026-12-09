@@ -1,4 +1,5 @@
 <?php ob_start(); // restoration: buffer output so session_start()/header() work on any host ?>
+<?php require __DIR__ . '/admin_guard.php'; // admin only ?>
 <!DOCTYPE html>
 <html>
 

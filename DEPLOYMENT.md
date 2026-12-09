@@ -102,6 +102,7 @@ Free subdomains get SSL automatically. Open `https://<subdomain>` without `www`.
 - [ ] Booking: pick a date, slots appear, submit shows "Booking successful", and that slot disappears
 - [ ] User panel shows the booking, and a profile edit saves
 - [ ] Admin (customer id 3): add and delete a test service and a test blog (you'll be asked first, because this writes to the production database)
+- [ ] Admin check: logged out, `/ad_services.php` redirects to the login page; logged in as a normal customer, it redirects to the home page
 - [ ] Contact form: one real SMS delivered (needs valid Twilio credentials; see section 7)
 - [ ] `/serenebeauty.sql`, `/config.local.php`, `/vendor/` and `/test.php` return 403 (the first isn't uploaded at all)
 - [ ] No PHP warnings on any page
