@@ -1,0 +1,30 @@
+# Serene Beauty - Apache configuration for production
+
+DirectoryIndex index.php
+Options -Indexes
+
+# --- Force HTTPS: uncomment once the SSL certificate is active on the domain ---
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{HTTPS} !=on
+#   RewriteCond %{HTTP:X-Forwarded-Proto} !https
+#   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>
+
+# --- Block files that must never be served publicly ---
+# secrets, database dump, dev/test scripts, Composer metadata, docs
+<FilesMatch "^(config\.local\.php|config\.local\.php\.example|config\.php|db\.php|test\.php|dt\.php|composer\.(json|lock)|vendor\.zip|README\.md|DEPLOYMENT\.md|RESTORATION_REPORT\.md|\.user\.ini|\.gitignore)$|\.(sql|log|sh)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Composer libraries and tooling folders are only included by PHP, never browsed
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(vendor|\.git|\.vscode|scripts|docs)(/|$) - [F,L]
+</IfModule>

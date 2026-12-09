@@ -2,6 +2,7 @@
 // Update the path below to your autoload.php,
 // see https://getcomposer.org/doc/01-basic-usage.md
 require_once 'vendor/autoload.php';
+require_once __DIR__ . '/config.php';
 use Twilio\Rest\Client;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Get form input values
@@ -10,8 +11,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $message = $_POST['message'];
     $phone = $_POST['phone'];
 
-$sid    = "AC6992369bb06913cf9d02db0b1d23369e";
-$token  = "f589bdf4cff7b2aa4210c51b87d5d061";
+$sid    = SB_TWILIO_SID;
+$token  = SB_TWILIO_TOKEN;
 $twilio = new Client($sid, $token);
 
 $message = $twilio->messages

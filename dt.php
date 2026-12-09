@@ -4,10 +4,11 @@
                 // Update the path below to your autoload.php,
                 // see https://getcomposer.org/doc/01-basic-usage.md
                 require_once '/path/to/vendor/autoload.php';
+                require_once __DIR__ . '/config.php';
 
                 // Twilio configuration
-                $sid = "AC6992369bb06913cf9d02db0b1d23369e";
-                $token = "eb6c299f121b93f5044a9dd5c879a03b";
+                $sid = SB_TWILIO_SID;
+                $token = SB_TWILIO_TOKEN;
                 $twilio = new Client($sid, $token);
 
                 // Check if the form is submitted

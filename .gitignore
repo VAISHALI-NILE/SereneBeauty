@@ -1,0 +1,4 @@
+# Server-only secrets - never commit
+config.local.php
+# Local build output
+/dist/
